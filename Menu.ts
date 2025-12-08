@@ -1,9 +1,20 @@
 import readlinesync = require('readline-sync')
+import { colors } from './src/util/Colors';
+import { Conta } from './src/model/Conta';
 
 export function main(){
+
     let opcao: number;
+
+    const conta: Conta = new Conta (1, 123, 1, "Adriana", 10000);
+    conta.visualizar();
+    conta.sacar(10500);
+    conta.visualizar();
+    conta.depositar(5000);
+    conta.visualizar();
+
     while(true){
-        console.log("********************************************");
+        console.log( colors.bg.black, colors.fg.yellow,"********************************************");
         console.log("                                            ");
         console.log("         BANCO DO BRAZIL COM Z              ");
         console.log("                                            ");
@@ -19,7 +30,7 @@ export function main(){
         console.log("       9- Sair                              ");
         console.log("                                            ");
         console.log("********************************************");
-        console.log("                                            ");
+        console.log("                                            ", colors.fg.greenstrong);
 
         console.log("Entre com a opção desejada: ");
         opcao = readlinesync.questionInt("");
@@ -27,44 +38,54 @@ export function main(){
         if (opcao == 9){
             console.log("\nBanco do Brazil com Z - O seu futuro começa aqui!\n")
             sobre()
+            console.log(colors.reset,"");
             process.exit(0);
         }
 
         switch(opcao) {
             case 1: 
-            console.log("\n\n Criar conta\n\n")
+            console.log(colors.fg.whitestrong, "\n\n Criar conta\n\n", colors.reset)
+            keyPress()
             break;
 
             case 2:
-                console.log("\n\n Listar todas as contas\n\n")
+                console.log(colors.fg.whitestrong,"\n\n Listar todas as contas\n\n", colors.reset)
+                keyPress()
                 break
 
             case 3: 
-                console.log("\n\n Buscar conta por numero\n\n")
+                console.log(colors.fg.whitestrong,"\n\n Buscar conta por numero\n\n", colors.reset)
+                keyPress()
                 break
 
             case 4:
-                console.log("\n\n Atualizar dados da conta - por número \n\n")
+                console.log(colors.fg.whitestrong,"\n\n Atualizar dados da conta - por número \n\n", colors.reset)
+                keyPress()
                 break
 
             case 5: 
-                console.log("\n\n Apagar uma conta \n\n")
+                console.log(colors.fg.whitestrong,"\n\n Apagar uma conta \n\n", colors.reset)
+                keyPress()
                 break
             
             case 6:
-                console.log("\n\n Saque\n\n")
+                console.log(colors.fg.whitestrong,"\n\n Saque\n\n", colors.reset)
+                keyPress()
                 break
 
             case 7: 
-                console.log("\n\nDepósito\n\n")
+                console.log(colors.fg.whitestrong,"\n\nDepósito\n\n", colors.reset)
+                keyPress()
                 break
 
             case 8:
-                console.log("\n\nTransferência entre contas\n\n")
+                console.log(colors.fg.whitestrong,"\n\nTransferência entre contas\n\n", colors.reset)
+                keyPress()
                 break
 
             default:
-                console.log("\nOpção inválida!\n")
+                console.log(colors.fg.whitestrong,"\nOpção inválida!\n", colors.reset)
+                keyPress()
                 break
             }
 
@@ -78,3 +99,9 @@ export function sobre(): void{
             }
 
 main();
+
+function keyPress(): void{
+    console.log(colors.reset, "");
+    console.log("\nPressione enter para continuar...");
+    readlinesync.prompt();
+}
