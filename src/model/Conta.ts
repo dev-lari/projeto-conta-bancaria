@@ -1,4 +1,4 @@
-export class Conta {
+export abstract class Conta {
     //Definindo os atributos da classe:
     private _numero: number;
     private _agencia: number;
@@ -60,7 +60,7 @@ export class Conta {
      }
 
      //Declaração dos métodos da Conta:
-     public sacar(valor:number): boolean{
+     public sacar(valor:number): boolean{ // o retorno é verdadeiro ou falso pq ou eu tenho dinheiro pra sacar (vdd) ou não tenho (fa)
         if (this._saldo < valor){
             console.log("\n Saldo Insuficiente!");
             return false;
@@ -93,6 +93,6 @@ export class Conta {
         console.log("Agência: " + this._agencia);
         console.log("Tipo de Conta: " + tipo);
         console.log("Titular: " + this._titular);
-        console.log("Saldo: " + this._saldo.toFixed(2));
+        console.log("Saldo: " + this._saldo.toFixed(2)); // para ele colocar dois números após a virgula. 
      }
 }
